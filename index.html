@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrubble · Notes in a bubble</title>
+  <meta name="description" content="Trasforma registrazioni audio, slide PDF e appunti in capitoli impaginati pronti da studiare. Tutto in locale, dentro una bolla.">
+  
+  <!-- Font identici all'app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="#" class="nav-brand">
+        <span class="bb mini-bolla" aria-hidden="true"></span>
+        <span>Scrubble</span>
+      </a>
+      <div class="nav-links">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#demo">Prova la UI</a>
+        <a href="#funzioni">Funzioni</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#download" class="tb tb-menta nav-cta">Scarica ora</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="badge-pill">
+          <span class="dot-menta"></span> 100% Locale &middot; Zero Cloud &middot; Open Source
+        </div>
+        <h1>Le tue lezioni,<br>racchiuse in una <span class="highlight-burro">bolla</span>.</h1>
+        <p class="hero-sub">
+          Carica la registrazione audio, le slide del prof e i tuoi appunti sparsi. 
+          <strong>Scrubble</strong> li fonde e genera automaticamente un capitolo PDF ordinato, 
+          diviso per materie e pronto da studiare.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#download" class="tb tb-primario">
+            <span>Scarica Scrubble</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <a href="#demo" class="tb tb-bianca">Esplora l'interfaccia &darr;</a>
+        </div>
+
+        <div class="passi hero-passi">
+          <span class="passo passo-menta">1 &middot; Audio o Slide</span>
+          <span class="passo-freccia">&rarr;</span>
+          <span class="passo passo-bianca">2 &middot; Pipeline AI</span>
+          <span class="passo-freccia">&rarr;</span>
+          <span class="passo passo-lilla">3 &middot; Capitolo PDF</span>
+        </div>
+      </div>
+
+      <!-- FINESTRELLA HERO CON BOLLA INTERATTIVA -->
+      <div class="hero-visual">
+        <div class="finestrella hero-window">
+          <div class="finestrella-barra">
+            <span class="finestrella-titolo">Scrubble &middot; Lezioni</span>
+            <span class="finestrella-pallini" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="hero-window-body">
+            <div class="mini-sidebar">
+              <div class="mini-label">MATERIE</div>
+              <div class="mini-pill active"><i style="background:var(--burro)"></i> Analisi II</div>
+              <div class="mini-pill"><i style="background:var(--menta)"></i> Sistemi Operativi</div>
+              <div class="mini-pill"><i style="background:var(--rosa)"></i> Reti</div>
+              <div class="mini-pill"><i style="background:var(--lilla)"></i> Algoritmi</div>
+            </div>
+            <div class="mini-canvas">
+              <div class="mini-card-msg">
+                <strong>Lezione 04 &middot; Integrali Multipli</strong>
+                <span>Audio (54m) + Slide.pdf + Appunti.md</span>
+              </div>
+
+              <!-- Bolla galleggiante interattiva -->
+              <div class="bolla-stage">
+                <div class="radiale-demo" id="heroRadiale">
+                  <button class="opz-demo" style="--x:-85px; --y:-45px; background:rgba(255,255,166,0.9)" title="Audio">🎙️</button>
+                  <button class="opz-demo" style="--x:-35px; --y:-95px; background:rgba(165,255,210,0.9)" title="Slide PDF">📄</button>
+                  <button class="opz-demo" style="--x:35px; --y:-95px; background:rgba(201,214,255,0.9)" title="Appunti MD">📝</button>
+                  <button class="opz-demo" style="--x:85px; --y:-45px; background:rgba(255,214,232,0.9)" title="Genera">✨</button>
+                </div>
+                <button class="bolla-btn" id="heroBolla" aria-label="Apri menu bolla">
+                  <span class="bb bolla-sfera">
+                    <span class="bolla-piu"></span>
+                  </span>
+                </button>
+                <span class="bolla-hint" id="bollaHint">Clicca la bolla!</span>
+              </div>
+            </div>
+          </div>
+          <span class="stella" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COME FUNZIONA (3 STEP) -->
+    <section id="come-funziona" class="section">
+      <div class="section-header">
+        <span class="eyebrow">FLUSSO DI STUDIO</span>
+        <h2>Dalla registrazione disordinata al libro impaginato</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card-step" style="--card-bg: var(--burro)">
+          <div class="step-num">01</div>
+          <h3>Butta tutto nella bozza</h3>
+          <p>Trascina la registrazione del prof (<code>.mp3</code>, <code>.m4a</code>, <code>.wav</code>), il PDF delle slide e i tuoi appunti veloci in <code>.md</code> o <code>.txt</code>. Anche a pezzi: le bozze si salvano in automatico.</p>
+          <div class="file-tags">
+            <span>registrazione.m4a</span>
+            <span>slide.pdf</span>
+            <span>appunti-01.md</span>
+          </div>
+        </article>
+
+        <article class="card-step" style="--card-bg: var(--menta)">
+          <div class="step-num">02</div>
+          <h3>Avvia la generazione</h3>
+          <p>Premi <strong>Genera PDF</strong> e osserva l'avanzamento in tempo reale attraverso i 7 step della pipeline: trascrizione, allineamento con le slide, sintesi e impaginazione.</p>
+          <div class="mini-progress-box">
+            <div class="mini-progress-bar"><span></span></div>
+            <small>Step 5/7 &middot; Impaginazione capitolo...</small>
+          </div>
+        </article>
+
+        <article class="card-step" style="--card-bg: var(--lilla)">
+          <div class="step-num">03</div>
+          <h3>Leggi e cerca nel lettore</h3>
+          <p>Il capitolo finisce direttamente nella cartella della materia. Sfoglialo nel lettore PDF integrato con zoom fluido, ricerca istantanea nel testo e riordino drag &amp; drop.</p>
+          <div class="file-tags">
+            <span>🔍 Ricerca rapida</span>
+            <span>🗂️ Drag &amp; Drop</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEMO INTERATTIVA -->
+    <section id="demo" class="section">
+      <div class="section-header">
+        <span class="eyebrow">ANTEPRIMA INTERATTIVA</span>
+        <h2>Prova l'interfaccia direttamente qui</h2>
+        <p class="section-sub">Simula la creazione di un capitolo o esplora le materie di esempio proprio come nell'app locale.</p>
+      </div>
+
+      <div class="finestrella demo-app">
+        <div class="finestrella-barra">
+          <span class="finestrella-titolo">Scrubble &middot; Anteprima Web</span>
+          <span class="finestrella-pallini" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Colonna Materie -->
+          <aside class="demo-aside">
+            <div class="demo-logo">Scrubble</div>
+            <div class="mini-label">MATERIE</div>
+            <div id="demoMaterieList" class="demo-list"></div>
+          </aside>
+
+          <!-- Colonna Capitoli & Bozze -->
+          <aside class="demo-pdfbar">
+            <h3 id="demoMateriaTitle">Matematica</h3>
+            <div id="demoCapitoliList" class="demo-list"></div>
+          </aside>
+
+          <!-- Area Centrale -->
+          <div class="demo-main">
+            <div class="demo-scheda">
+              <div class="demo-scheda-head">
+                <span class="badge-bozza">Simulatore Bozza</span>
+                <button class="tb tb-piccolo" id="demoResetBtn">Ripristina</button>
+              </div>
+              
+              <div class="demo-form">
+                <label>TITOLO DELLA LEZIONE</label>
+                <input type="text" id="demoLessonTitle" value="Lezione 05 - Teorema di Stokes" maxlength="60">
+                
+                <label>MATERIALI ALLEGATI</label>
+                <div class="demo-cartes">
+                  <div class="carta-mini">
+                    <span class="ext">.M4A</span>
+                    <strong>rec_lezione_05.m4a</strong>
+                    <small>48.2 MB</small>
+                  </div>
+                  <div class="carta-mini">
+                    <span class="ext" style="background:var(--rosa)">.PDF</span>
+                    <strong>slides_settimana3.pdf</strong>
+                    <small>4.1 MB</small>
+                  </div>
+                  <div class="carta-mini">
+                    <span class="ext" style="background:var(--burro)">.MD</span>
+                    <strong>note_veloci.md</strong>
+                    <small>12 KB</small>
+                  </div>
+                </div>
+
+                <div id="demoProgressArea" class="generazione" hidden>
+                  <progress id="demoProgress" max="7" value="0"></progress>
+                  <p id="demoProgressText">Inizializzazione pipeline...</p>
+                </div>
+
+                <div class="demo-actions">
+                  <button class="tb tb-primario" id="demoGeneraBtn">Genera PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section id="funzioni" class="section">
+      <div class="section-header">
+        <span class="eyebrow">PERCHÉ SCRUBBLE</span>
+        <h2>Pensato per chi studia sul serio, senza distrazioni</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-box">
+          <div class="feat-icon" style="background:var(--burro)">🔒</div>
+          <h3>Privacy totale in locale</h3>
+          <p>I tuoi PDF e le registrazioni restano nella cartella del tuo computer. Nessun upload su server esterni.</p>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon" style="background:var(--menta)">✈️</div>
+          <h3>Funziona anche offline</h3>
+          <p>Studia in treno, in aula senza Wi-Fi o in modalità aereo: tutte le tue materie, le bozze e i PDF generati sono sempre accessibili senza internet.</p>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon" style="background:var(--rosa)">📚</div>
+          <h3>Bozze sempre al sicuro</h3>
+          <p>Carica l'audio oggi e aggiungi le slide domani: ogni bozza viene salvata sul disco e riprende da dove l'avevi lasciata.</p>
+        </div>
+        <div class="feat-box">
+          <div class="feat-icon" style="background:var(--lilla)">🎯</div>
+          <h3>Su misura per te</h3>
+          <p>Capisce da solo che PC stai usando e si regola in automatico per andare sempre al massimo, senza farti toccare nessuna impostazione.</p>
+        </div>
+    </section>
+
+<!-- DOWNLOAD SECTION -->
+    <section id="download" class="section">
+      <div class="finestrella download-box">
+        <div class="finestrella-barra">
+          <span class="finestrella-titolo">Scarica Scrubble v1.0</span>
+          <span class="finestrella-pallini" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="download-body">
+          <div class="download-info">
+            <span class="os-detected" id="osBadge">Disponibile per Windows 10 / 11</span>
+            <h2>Pronto a far esplodere i tuoi riassunti?</h2>
+            <p>Scarica direttamente l'eseguibile <code>Scrubble-Setup.exe</code> per installarlo su Windows con un clic, oppure esplora il codice sorgente su GitHub.</p>
+
+            <div class="download-buttons">
+              <a href="https://github.com/pierror404/scrubble/releases/latest" target="_blank" rel="noopener" class="tb tb-primario" id="primaryDownloadBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Scarica per Windows (.exe)</span>
+              </a>
+              <a href="https://github.com/pierror404/scrubble" target="_blank" rel="noopener" class="tb tb-bianca">
+                Codice su GitHub
+              </a>
+            </div>
+
+            <div class="coming-soon-box">
+              <span class="coming-pill">In arrivo</span>
+              <span>Le versioni per <strong>macOS</strong> e <strong>Linux</strong> sono attualmente in sviluppo e arriveranno nei prossimi aggiornamenti.</span>
+            </div>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-head">Oppure avvia dal codice sorgente</div>
+            <pre><code><span class="c-muted"># 1. Clona il repository</span>
+git clone https://github.com/pierror404/scrubble.git
+cd scrubble
+
+<span class="c-muted"># 2. Avvia l'interfaccia locale</span>
+python -m src.ui.app
+
+<span class="c-muted"># Oppure su Windows usa lo script:</span>
+avvia-ui.bat</code></pre>
+            <button class="tb tb-piccolo copy-btn" id="copyCmdBtn">Copia comandi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq-section">
+      <div class="section-header">
+        <span class="eyebrow">DOMANDE FREQUENTI</span>
+        <h2>Tutto quello che c'è da sapere</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Che formati di file posso caricare in una lezione?</summary>
+          <p>Puoi caricare una registrazione audio (<code>.wav</code>, <code>.mp3</code>, <code>.m4a</code>, <code>.flac</code>, <code>.ogg</code>, <code>.aac</code>) e/o un PDF di slide (<code>.pdf</code>), più eventuali appunti testuali in <code>.md</code> o <code>.txt</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Serve una connessione internet per usare Scrubble?</summary>
+          <p>L'interfaccia e tutti i font sono completamente locali (<code>127.0.0.1:8000</code>). La connessione è necessaria solo se la tua pipeline di generazione richiama modelli AI remoti.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Dove vengono salvati i PDF generati?</summary>
+          <p>Ogni materia corrisponde a una cartella fisica dentro <code>src/ui/pdf/&lt;Materia&gt;/</code>. Puoi anche aprire, rinominare o copiare i PDF direttamente dal file manager del tuo PC.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-nome" style="font-size:22px;">Scrubble</span>
+        <span>&middot; notes in a bubble</span>
+      </div>
+      <div class="footer-links">
+        <a href="#download">Download</a>
+        <a href="#demo">Demo UI</a>
+        <a href="https://github.com/pierror404/scrubble" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
