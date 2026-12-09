@@ -75,8 +75,9 @@ if (osBadge && primaryDownloadBtn) {
   const os = detectOS();
   osBadge.textContent = `Sistema rilevato: ${os.name}`;
   primaryDownloadBtn.textContent = os.label;
-  if (os.name === "macOS" || os.name === "Linux"){
-    primaryDownloadBtn.disabled = true
+  if (os.name === "macOS" || os.name === "Linux") {
+    primaryDownloadBtn.removeAttribute("href");
+    primaryDownloadBtn.setAttribute("aria-disabled", "true");
   }
 }
 
