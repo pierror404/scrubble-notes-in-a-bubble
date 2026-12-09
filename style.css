@@ -1019,27 +1019,249 @@ code {
 }
 
 /* ============================================================
-   Responsive
+   Responsive (Tablet e Smartphone)
    ============================================================ */
 @media (max-width: 960px) {
-  .hero, .download-body {
+  .hero,
+  .download-body {
     grid-template-columns: 1fr;
   }
-  .grid-3 {
+  .grid-3,
+  .features-grid {
     grid-template-columns: 1fr;
   }
   .demo-layout {
     grid-template-columns: 1fr;
   }
-  .demo-aside, .demo-pdfbar {
+  .demo-aside,
+  .demo-pdfbar {
     border-right: none;
     border-bottom: var(--bordo);
   }
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+    background-size: 36px 36px;
+  }
+
+  /* Navbar compatta */
+  .navbar-wrap {
+    top: 10px;
+    padding: 10px 14px 0;
+  }
+  .navbar {
+    padding: 6px 10px 6px 14px;
+    box-shadow: var(--ombra-piccola);
+  }
+  .nav-brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .mini-bolla {
+    width: 24px;
+    height: 24px;
+  }
+  .nav-cta {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  /* Spaziature generali */
+  .container {
+    padding: 24px 16px 56px;
+    gap: 56px;
+  }
+
+  /* Hero */
+  .hero {
+    gap: 28px;
+    padding-top: 4px;
+  }
+  .badge-pill {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .highlight-burro {
+    padding: 0 10px 2px;
+    border-radius: 14px;
+  }
+  .hero-sub {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .tb {
+    width: 100%;
+  }
+  .passi {
+    gap: 6px;
+  }
+  .passo {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .passo-freccia {
+    font-size: 14px;
+  }
+
+  /* Finestrella Hero: impilata per dare respiro alla bolla */
+  .hero-window {
+    box-shadow: var(--ombra);
+  }
+  .stella {
+    width: 38px;
+    height: 38px;
+    top: -14px;
+    right: -8px;
+  }
+  .hero-window-body {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .mini-sidebar {
+    border-right: none;
+    border-bottom: var(--bordo);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .mini-label {
+    width: 100%;
+    padding-left: 2px;
+  }
+  .mini-pill {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .mini-canvas {
+    min-height: 250px;
+    padding: 16px 12px 14px;
+    gap: 24px;
+  }
+  .bolla-btn {
+    width: 96px;
+    height: 96px;
+  }
+  .bolla-piu {
+    width: 36px;
+    height: 36px;
+  }
+  .bolla-piu::before { width: 36px; height: 7px; }
+  .bolla-piu::after { width: 7px; height: 36px; }
+  .radiale-demo {
+    top: 48px;
+  }
+  /* Raggio ridotto delle bolline radiali per non uscire dai bordi */
+  .opz-demo:nth-child(1) { --x: -72px !important; --y: -36px !important; }
+  .opz-demo:nth-child(2) { --x: -28px !important; --y: -78px !important; }
+  .opz-demo:nth-child(3) { --x: 28px !important; --y: -78px !important; }
+  .opz-demo:nth-child(4) { --x: 72px !important; --y: -36px !important; }
+
+  /* Sezioni e card */
+  .section-header {
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 26px;
+  }
+  .card-step,
+  .feat-box {
+    padding: 20px;
+    box-shadow: var(--ombra-piccola);
+  }
+
+  /* Demo App: materie scorrevoli in orizzontale su mobile */
+  .demo-aside .demo-list,
+  .demo-pdfbar .demo-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .demo-item-btn {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .demo-main {
+    padding: 14px;
+  }
+  .demo-scheda {
+    padding: 16px;
+    box-shadow: var(--ombra-piccola);
+  }
+  .demo-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .carta-mini {
+    width: 100%;
+    padding: 8px;
+  }
+  .carta-mini strong {
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .demo-actions .tb-primario {
+    width: 100%;
+  }
+
+  /* Download Box & Terminale */
+  .download-body {
+    padding: 20px 16px;
+    gap: 24px;
+  }
+  .download-buttons {
+    flex-direction: column;
+  }
+  .download-buttons .tb {
+    width: 100%;
+  }
+  .terminal-card {
+    padding: 14px;
+    box-shadow: var(--ombra-piccola);
+    min-width: 0;
+  }
+  .terminal-card pre {
+    font-size: 12px;
+  }
+  .copy-btn {
+    width: 100%;
+  }
+
+  /* FAQ e Footer */
+  .faq-item {
+    padding: 14px 16px;
+  }
+  .faq-item summary {
+    font-size: 16px;
+    gap: 12px;
+  }
+  .footer {
+    padding: 0 16px 24px;
+  }
+  .footer-inner {
+    border-radius: 22px;
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
   }
 }
 
